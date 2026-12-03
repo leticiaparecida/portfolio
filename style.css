@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+  --bg: #080808;
+  --panel: #111111;
+  --panel-soft: #17151a;
+  --line: #29262c;
+  --text: #f7f5f7;
+  --muted: #aaa4ad;
+  --purple: #AB47BC;
+  --purple-light: #d58ce0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--bg); scroll-behavior: smooth; }
+body { margin: 0; color: var(--text); background: var(--bg); line-height: 1.6; }
+a { color: inherit; }
+.wrap { width: min(1080px, calc(100% - 48px)); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); background: #0a090b; }
+.cover {
+  height: clamp(150px, 24vw, 238px);
+  background-image: linear-gradient(90deg, rgba(0,0,0,.14), rgba(0,0,0,.02)), url('fundo-linkedin.jpg');
+  background-size: cover;
+  background-position: center 55%;
+}
+.identity { display: flex; align-items: center; gap: 24px; min-height: 132px; padding-block: 18px; }
+.avatar { width: 116px; height: 116px; margin-top: -70px; object-fit: cover; object-position: center 38%; border: 4px solid var(--bg); border-radius: 30px; box-shadow: 0 10px 30px #0009; }
+.identity-copy { min-width: 0; }
+.identity-name { margin: 0; font-size: 1.22rem; font-weight: 700; letter-spacing: -.025em; }
+.identity-copy p { margin: 2px 0 0; color: var(--muted); font-size: .94rem; }
+.eyebrow { color: var(--purple-light); font-size: .72rem; font-weight: 700; letter-spacing: .16em; }
+.main-nav { display: flex; gap: 34px; min-height: 58px; align-items: stretch; }
+.main-nav a { position: relative; display: grid; align-items: center; color: var(--muted); text-decoration: none; font-weight: 600; font-size: .94rem; transition: color .2s; }
+.main-nav a:hover, .main-nav a.active { color: white; }
+.main-nav a.active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--purple); content: ''; }
+.page-content { min-height: 56vh; padding-block: 46px 72px; }
+.section-heading { margin-bottom: 26px; }
+h1, h2 { font-family: Arial, Helvetica, sans-serif; line-height: 1.2; }
+h1 { margin: 7px 0 0; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -.045em; }
+h2 { margin: 0; font-size: 1.22rem; letter-spacing: -.02em; }
+.empty-card { overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: 0 18px 50px #0003; }
+.empty-card { display: grid; justify-items: start; padding: clamp(24px, 5vw, 48px); background: radial-gradient(ellipse at 100% 0%, #321d35 0, transparent 42%), var(--panel); }
+.empty-mark { display: grid; width: 44px; height: 44px; margin-bottom: 20px; place-items: center; border: 1px solid #603668; border-radius: 12px; background: #241728; color: var(--purple-light); font-size: 1.3rem; }
+.empty-card h2 { max-width: 560px; font-size: clamp(1.25rem, 3vw, 1.65rem); }
+.empty-card p { max-width: 590px; margin: 10px 0 22px; color: var(--muted); }
+.button-link { display: inline-flex; align-items: center; gap: 14px; padding: 10px 16px; border: 1px solid var(--purple); border-radius: 8px; background: #54225e; color: white; text-decoration: none; font-size: .9rem; font-weight: 600; transition: background .2s; }
+.button-link:hover { background: #6c2d77; border-color: var(--purple); }
+.site-footer { display: flex; justify-content: space-between; gap: 16px; padding-block: 20px 28px; border-top: 1px solid var(--line); color: #827b85; font-size: .8rem; }
+
+@media (max-width: 600px) {
+  .wrap { width: min(100% - 32px, 1080px); }
+  .cover { height: 150px; background-position: center; }
+  .identity { min-height: 116px; gap: 14px; padding-block: 11px; }
+  .avatar { width: 92px; height: 92px; margin-top: -56px; border-width: 3px; border-radius: 24px; }
+  .identity-name { font-size: 1rem; }
+  .identity-copy p { max-width: 180px; font-size: .76rem; line-height: 1.35; }
+  .eyebrow { font-size: .65rem; }
+  .main-nav { justify-content: space-between; gap: 12px; min-height: 54px; }
+  .main-nav a { font-size: .88rem; }
+  .page-content { padding-block: 34px 48px; }
+  .site-footer { flex-direction: column; gap: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
